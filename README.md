@@ -602,5 +602,4 @@ This is an academic final-year project for the University of Ibadan, Department 
 
 **Student:** Osunlana Anjoolaoluwa Victor  
 **Matric Number:** 230922  
-**Email:** anjoola@student.ui.edu.ng  
-**Supervisor:** Mr. EA George
+**Email:** aosunlana922@stu.ui.edu.ng  
