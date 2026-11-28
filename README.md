@@ -595,7 +595,6 @@ This system addresses three gaps identified in prior work:
 2. **Real-time notifications** — students are notified in-app, by email and by SMS when a stage is approved/rejected (prior systems had no alerts)
 3. **Payment integration** — the Alumni stage requires online payment before submission (prior systems left payments manual)
 
-See `230922_Osunlana_Anjoolaoluwa_Project_Proposal_Corrected.pdf` for the full literature review and methodology.
 
 ---
 
