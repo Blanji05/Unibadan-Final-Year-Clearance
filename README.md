@@ -9,6 +9,20 @@ A full-stack web application that digitizes the final-year clearance process at 
 
 ---
 
+## 🌐 Live Production Deployment
+
+The University of Ibadan Student Clearance Management System is deployed and live in production:
+
+| Component | Platform | Live URL |
+|---|---|---|
+| **Web Application (Frontend)** | Vercel | [https://unibadan-final-year-clearance.vercel.app](https://unibadan-final-year-clearance.vercel.app) |
+| **Backend REST API** | Render | [https://unibadan-final-year-clearance.onrender.com/api](https://unibadan-final-year-clearance.onrender.com/api) |
+| **API Health Status** | Render | [https://unibadan-final-year-clearance.onrender.com/api/health](https://unibadan-final-year-clearance.onrender.com/api/health) |
+| **Public Certificate Verification** | Vercel | [https://unibadan-final-year-clearance.vercel.app/verify](https://unibadan-final-year-clearance.vercel.app/verify) |
+| **Database** | Aiven Cloud | MySQL 8.0 Managed Cloud Instance |
+
+---
+
 ## Features
 
 - **Prerequisite-gated workflow** — students cannot skip stages; dependencies are enforced
@@ -67,36 +81,32 @@ clearance-management-system/
 
 ---
 
-## Running on localhost
+## Accessing the Live System
 
-Once set up (see **Getting Started** below for first-time steps), start everything
-with one command from the project root:
+You can use and test the complete system directly online:
+
+- **Live Web Portal:** [https://unibadan-final-year-clearance.vercel.app](https://unibadan-final-year-clearance.vercel.app)
+- **Live API Endpoint:** [https://unibadan-final-year-clearance.onrender.com/api](https://unibadan-final-year-clearance.onrender.com/api)
+- **Live Health Check:** [https://unibadan-final-year-clearance.onrender.com/api/health](https://unibadan-final-year-clearance.onrender.com/api/health)
+
+Log in with any seeded account below — for example:
+- **Student:** `anjoola@student.ui.edu.ng` / `Password123!`
+- **Admin:** `admin@ui.edu.ng` / `Password123!`
+- **Library Officer:** `library@ui.edu.ng` / `Password123!`
+
+---
+
+### Local Development (Optional)
+
+If you wish to run or develop the project locally on your machine:
 
 ```bash
-start.bat
+# Using two terminals:
+cd server && npm start     # Starts the API server
+cd client && npm run dev   # Starts the Vite frontend
 ```
 
-That frees ports 5000/5173, starts the API and the Vite frontend, prints
-`/api/health`, and opens http://localhost:5173 in your browser. Log in with any
-seeded account below — for example `anjoola@student.ui.edu.ng` / `Password123!`.
-
-Both services run in minimised windows titled **cms-server** and **cms-client**;
-close those windows to stop them. To restart only the API after changing
-server code or `.env`, use `restart-server.bat` — it leaves the frontend running.
-
-If you prefer two terminals:
-
-```bash
-cd server && npm start     # API  -> http://localhost:5000
-cd client && npm run dev   # web  -> http://localhost:5173
-```
-
-You need **both**. The React app holds no data of its own, so opening it without
-the API gives a page that renders but cannot log in.
-
-**MySQL must be running first** — the API needs it to serve even the login
-request. If you see `ECONNREFUSED` on startup, start the MySQL service and check
-`DB_PASSWORD` in `server/.env`.
+Or run `start.bat` from the project root on Windows.
 
 ---
 
@@ -136,13 +146,14 @@ copy .env.example .env
 ```env
 PORT=5000
 NODE_ENV=development
-CLIENT_ORIGIN=http://localhost:5173
+CLIENT_ORIGIN=https://unibadan-final-year-clearance.vercel.app
 
-DB_HOST=localhost
-DB_PORT=3306
-DB_USER=root
+# Database (Cloud MySQL or local instance)
+DB_HOST=mysql-ff3b086-unibadanfinalclearancesystem.h.aivencloud.com
+DB_PORT=22586
+DB_USER=avnadmin
 DB_PASSWORD=your_mysql_password
-DB_NAME=clearance_db
+DB_NAME=defaultdb
 
 # Generate with: node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 JWT_SECRET=your_generated_secret_here
@@ -183,10 +194,10 @@ This creates the `clearance_db` database, applies the schema (12 tables), seeds 
 npm start
 ```
 
-The server runs at **http://localhost:5000**. Test it:
+The live API runs at **https://unibadan-final-year-clearance.onrender.com/api**. Test it:
 
 ```bash
-curl http://localhost:5000/api/health
+curl https://unibadan-final-year-clearance.onrender.com/api/health
 ```
 
 You should see:
@@ -196,11 +207,11 @@ You should see:
   "success": true,
   "data": {
     "status": "ok",
-    "environment": "development",
-    "storage": "local-disk",
-    "payments": "simulated",
-    "sms": "simulated",
-    "email": "simulated"
+    "environment": "production",
+    "storage": "cloudinary",
+    "payments": "paystack",
+    "sms": "termii",
+    "email": "smtp"
   }
 }
 ```
@@ -566,17 +577,13 @@ npm run cleanup:test-data
 
 ---
 
-## Deployment Checklist
+## Deployment Status
 
-- [ ] Set strong `JWT_SECRET` in production `.env`
-- [ ] Configure Cloudinary credentials
-- [ ] Configure Remita credentials
-- [ ] Configure Termii API key
-- [ ] Set `NODE_ENV=production`
-- [ ] Use a process manager (PM2) for the server
-- [ ] Deploy frontend (Vite build) to a static host or serve via Express
-- [ ] Use HTTPS in production
-- [ ] Set up database backups
+- [x] **Live Frontend** deployed on **Vercel**: [https://unibadan-final-year-clearance.vercel.app](https://unibadan-final-year-clearance.vercel.app)
+- [x] **Live Backend API** deployed on **Render**: [https://unibadan-final-year-clearance.onrender.com/api](https://unibadan-final-year-clearance.onrender.com/api)
+- [x] **Cloud Database** hosted on **Aiven MySQL** (TLS/SSL encrypted connection)
+- [x] **Online Clearance Verification** enabled at `/verify` and in Admin Desk
+- [x] **Secure HTTPS** communication across all endpoints
 
 ---
 
